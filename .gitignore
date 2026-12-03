@@ -1,3 +1,13 @@
-node_modules
-.next
-.env.local
+
+node_modules/
+.next/
+.vercel/
+
+.env
+.env.*
+!.env.example
+
+scripts/migrate-report.json
+
+.DS_Store
+Thumbs.db
