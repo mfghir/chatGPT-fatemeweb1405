@@ -74,10 +74,10 @@ export default function Home() {
 
 
       {/* HERO — glassy creative portfolio */}
-      <section className="relative isolate -mt-1 overflow-hidden bg-[radial-gradient(ellipse_at_12%_10%,#A9DEFF_0%,transparent_34%),radial-gradient(ellipse_at_88%_90%,#1687D9_0%,transparent_38%),linear-gradient(125deg,#55B5F5_0%,#2995E8_48%,#78C8F8_100%)] px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
-        <div className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-white/25 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-[#087BDA]/30 blur-3xl" />
-        <div className={`relative mx-auto max-w-6xl overflow-hidden rounded-[1.6rem] border shadow-[0_35px_100px_rgba(9,62,112,0.28)] backdrop-blur-2xl sm:rounded-[2rem] ${isDark ? "border-white/20 bg-[#0B1220]/90 text-white" : "border-white/80 bg-[#F9FCFF]/95 text-[#111827]"}`}>
+      <section className={`relative isolate -mt-1 overflow-hidden px-4 py-8 sm:px-6 sm:py-12 lg:py-16 ${isDark ? "bg-[#090D14]" : "bg-[#F4F6F8]"}`}>
+        <div className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-[#007BFF]/[0.055] blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-slate-400/[0.07] blur-3xl" />
+        <div className={`relative mx-auto max-w-6xl overflow-hidden rounded-[1.6rem] border shadow-[0_28px_90px_rgba(15,23,42,0.10)] backdrop-blur-2xl sm:rounded-[2rem] ${isDark ? "border-white/20 bg-[#0B1220]/90 text-white" : "border-white/80 bg-[#F9FCFF]/95 text-[#111827]"}`}>
           <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(rgba(22,135,217,.045) 1px, transparent 1px),linear-gradient(90deg,rgba(22,135,217,.045) 1px,transparent 1px)", backgroundSize: "34px 34px" }} />
           <div className="relative grid items-center gap-8 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:px-14 lg:py-14">
             <div className="relative z-10">
