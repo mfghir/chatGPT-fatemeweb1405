@@ -46,7 +46,7 @@ function MagneticButton({
 }
 
 export default function Home() {
-  const { t, isDark } = useSite();
+  const { t, isDark, locale } = useSite();
   const [spot, setSpot] = useState({ x: 50, y: 30 });
   const projects = useProjects();
   // Newest first (by id), so both the hero showcase and the featured-work
@@ -73,84 +73,98 @@ export default function Home() {
       />
 
 
-      {/* HERO — glassmorphism portfolio introduction */}
-      <section className="relative isolate -mt-1 overflow-hidden bg-[linear-gradient(135deg,#62B8F7_0%,#48A8F0_48%,#82CCFA_100%)] px-4 py-8 sm:px-6 md:py-12">
-        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-white/25 blur-3xl" />
-        <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#087BDA]/25 blur-3xl" />
-        <div className={`relative mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border p-6 shadow-[0_30px_90px_rgba(12,75,130,0.22)] backdrop-blur-2xl sm:p-9 lg:rounded-[2rem] lg:p-12 ${isDark ? "border-white/15 bg-[#101827]/90 text-white" : "border-white/70 bg-white/[0.94] text-[#111827]"}`}>
-          <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[#66B8F4]/15 blur-3xl" />
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+      {/* HERO — glassy creative portfolio */}
+      <section className="relative isolate -mt-1 overflow-hidden bg-[radial-gradient(ellipse_at_12%_10%,#A9DEFF_0%,transparent_34%),radial-gradient(ellipse_at_88%_90%,#1687D9_0%,transparent_38%),linear-gradient(125deg,#55B5F5_0%,#2995E8_48%,#78C8F8_100%)] px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+        <div className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-white/25 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-[#087BDA]/30 blur-3xl" />
+        <div className={`relative mx-auto max-w-6xl overflow-hidden rounded-[1.6rem] border shadow-[0_35px_100px_rgba(9,62,112,0.28)] backdrop-blur-2xl sm:rounded-[2rem] ${isDark ? "border-white/20 bg-[#0B1220]/90 text-white" : "border-white/80 bg-[#F9FCFF]/95 text-[#111827]"}`}>
+          <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(rgba(22,135,217,.045) 1px, transparent 1px),linear-gradient(90deg,rgba(22,135,217,.045) 1px,transparent 1px)", backgroundSize: "34px 34px" }} />
+          <div className="relative grid items-center gap-8 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 lg:px-14 lg:py-14">
             <div className="relative z-10">
               <div className="mb-7 flex flex-wrap items-center gap-3">
-                <span className={`h-px w-8 ${isDark ? "bg-sky-400" : "bg-[#1687D9]"}`} />
-                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-600">{t.eyebrow}</span>
-                <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${isDark ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-300" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
-                  <span className="me-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />{t.badgeAvailable}
+                <span className={`h-px w-9 ${isDark ? "bg-sky-400" : "bg-[#1687D9]"}`} />
+                <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-sky-600">{t.eyebrow}</span>
+                <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-semibold ${isDark ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-300" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_#10B981]" />{t.badgeAvailable}
                 </span>
               </div>
 
-              <p className={`mb-3 text-sm font-medium ${isDark ? "text-slate-300" : "text-slate-500"}`}>{t.hiPrefix}</p>
-              <h1 className="mb-6 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[1.12] tracking-[-0.055em]">
+              <p className={`mb-2 text-sm font-medium ${isDark ? "text-slate-300" : "text-slate-500"}`}>{t.hiPrefix}</p>
+              <h1 className="mb-5 text-[clamp(2.65rem,6vw,5.25rem)] font-extrabold leading-[1.12] tracking-[-0.055em]">
                 <span className="block">{t.name}</span>
                 <span className="mt-2 block text-[#1687D9]">UI<span className={isDark ? "text-white/30" : "text-slate-300"}>/</span>UX <span className={`align-middle text-[11px] font-semibold tracking-[0.2em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>DESIGNER</span></span>
               </h1>
               <p className={`mb-8 max-w-xl text-[15px] leading-[2] sm:text-base ${isDark ? "text-slate-300" : "text-slate-500"}`}>{t.tagline}</p>
 
-              <div className="mb-8 flex flex-wrap items-center gap-3">
-                <MagneticButton href="/contact" style={{ background: "#1687D9" }} className="glow inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
+              <div className="mb-9 flex flex-wrap items-center gap-3">
+                <MagneticButton href="/contact" style={{ background: "#007BFF" }} className="glow inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-1">
                   {t.ctaContact} <ArrowUpRight size={16} />
                 </MagneticButton>
-                <MagneticButton href="#work" className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${isDark ? "border-white/15 text-white hover:bg-white/5" : "border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-sky-50"}`}>
+                <MagneticButton href="#work" className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-1 ${isDark ? "border-white/15 text-white hover:bg-white/5" : "border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-sky-50"}`}>
                   {t.ctaWork} <ArrowUpRight size={15} className="text-[#1687D9]" />
                 </MagneticButton>
               </div>
 
               <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-5 text-xs font-medium ${isDark ? "border-white/10 text-slate-300" : "border-slate-200 text-slate-500"}`}>
                 <span className="inline-flex items-center gap-2"><Figma size={15} className="text-[#1687D9]" />{t.badgeTool}</span>
-                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{isDark ? "Available for collaboration" : "Independent designer · Tehran"}</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{locale === "fa" ? "طراح مستقل · آماده همکاری" : "Independent designer · Open to work"}</span>
               </div>
             </div>
 
-            <div className="relative mx-auto flex min-h-[330px] w-full max-w-[490px] items-center justify-center sm:min-h-[390px]" dir="ltr">
-              <div className={`absolute left-[8%] top-[12%] h-56 w-56 rounded-full blur-3xl ${isDark ? "bg-sky-500/20" : "bg-sky-300/50"}`} />
-              <div className={`absolute right-[8%] bottom-[8%] h-48 w-48 rounded-full blur-3xl ${isDark ? "bg-indigo-500/20" : "bg-indigo-200/60"}`} />
+            <div className="relative mx-auto flex min-h-[330px] w-full max-w-[560px] items-center justify-center sm:min-h-[420px] lg:min-h-[470px]" dir="ltr">
+              <div className={`absolute left-[12%] top-[12%] h-64 w-64 rounded-full blur-3xl ${isDark ? "bg-sky-500/25" : "bg-sky-300/60"}`} />
+              <div className={`absolute bottom-[4%] right-[7%] h-56 w-56 rounded-full blur-3xl ${isDark ? "bg-indigo-500/20" : "bg-indigo-200/70"}`} />
 
-              <div className={`relative z-10 w-[min(72%,290px)] rounded-[2rem] border p-6 text-center shadow-[0_25px_70px_rgba(35,94,145,0.18)] backdrop-blur-xl ${isDark ? "border-white/15 bg-white/[0.08]" : "border-white/80 bg-white/75"}`}>
-                <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-white/80 bg-[radial-gradient(circle_at_35%_25%,#BFE7FF_0%,#6CB8F0_42%,#2679C8_100%)] shadow-lg shadow-sky-900/10">
-                  <span className="text-4xl font-black tracking-[-0.08em] text-white">FG</span>
+              <div className={`absolute left-[5%] top-[7%] z-20 flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold shadow-xl backdrop-blur-xl sm:left-[1%] sm:px-4 sm:py-3 ${isDark ? "border-white/15 bg-[#182438]/90 text-white" : "border-white/90 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F1E9FF] text-[#8B5CF6]"><Figma size={17}/></span> Figma
+              </div>
+              <div className={`absolute right-[1%] top-[17%] z-20 flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold shadow-xl backdrop-blur-xl sm:px-4 sm:py-3 ${isDark ? "border-white/15 bg-[#182438]/90 text-white" : "border-white/90 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-100 text-sky-700"><Search size={16}/></span> User Research
+              </div>
+
+              <div className={`relative z-10 w-[84%] max-w-[410px] overflow-hidden rounded-[1.45rem] border p-3 shadow-[0_30px_80px_rgba(13,57,102,0.22)] backdrop-blur-xl sm:w-[82%] sm:rounded-[1.8rem] sm:p-4 ${isDark ? "border-white/20 bg-[#101B2D]/90" : "border-white/90 bg-white/85"}`}>
+                <div className={`mb-3 flex items-center justify-between border-b pb-3 ${isDark ? "border-white/10" : "border-slate-200"}`}>
+                  <div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#FF6B64]"/><span className="h-2 w-2 rounded-full bg-[#F6C65B]"/><span className="h-2 w-2 rounded-full bg-[#56C78B]"/></div>
+                  <span className={`text-[9px] font-semibold tracking-[0.18em] ${isDark ? "text-slate-400" : "text-slate-400"}`}>FG / CREATIVE SPACE</span>
+                  <span className="h-6 w-6 rounded-lg bg-[#007BFF]"/>
                 </div>
-                <div className={`text-lg font-extrabold ${isDark ? "text-white" : "text-slate-900"}`}>Fateme Ghafari</div>
-                <div className="mt-1 text-xs font-medium tracking-[0.16em] text-sky-600">UI / UX DESIGNER</div>
-                <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
-                <div className={`mt-4 text-xs ${isDark ? "text-slate-300" : "text-slate-500"}`}>Designing useful digital experiences</div>
+                <div className="grid grid-cols-[68px_1fr] gap-3">
+                  <div className={`space-y-2 rounded-xl p-2 ${isDark ? "bg-white/[0.045]" : "bg-slate-100/90"}`}>
+                    <div className="mb-3 flex items-center gap-1.5"><span className="h-4 w-4 rounded-md bg-[#007BFF]"/><span className={`h-1.5 w-7 rounded ${isDark ? "bg-white/30" : "bg-slate-300"}`}/></div>
+                    {[0,1,2,3,4].map((n)=><div key={n} className={`flex items-center gap-1.5 rounded-md px-1.5 py-2 ${n===1 ? "bg-[#007BFF]/15" : ""}`}><span className={`h-2 w-2 rounded-sm ${n===1 ? "bg-[#1687D9]" : isDark ? "bg-white/20" : "bg-slate-300"}`}/><span className={`h-1 w-7 rounded ${isDark ? "bg-white/15" : "bg-slate-300"}`}/></div>)}
+                  </div>
+                  <div className={`min-w-0 rounded-xl p-3 ${isDark ? "bg-[#17243A]" : "bg-[#EEF6FF]"}`}>
+                    <div className="mb-3 flex items-center justify-between"><div><div className={`mb-1 h-1.5 w-14 rounded ${isDark ? "bg-white/25" : "bg-slate-300"}`}/><div className={`h-2.5 w-24 rounded ${isDark ? "bg-white/75" : "bg-slate-800/80"}`}/></div><div className="h-7 w-7 rounded-full bg-[#007BFF]/15"/></div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className={`rounded-lg p-2 ${isDark ? "bg-white/[0.07]" : "bg-white"}`}><div className="mb-2 h-1 w-10 rounded bg-[#1687D9]/40"/><div className="h-9 rounded-md bg-gradient-to-br from-[#B8E4FF] to-[#3C91E5]"/></div>
+                      <div className={`rounded-lg p-2 ${isDark ? "bg-white/[0.07]" : "bg-white"}`}><div className="mb-2 h-1 w-8 rounded bg-violet-400/50"/><div className="flex h-9 items-end gap-1 rounded-md bg-gradient-to-br from-[#E9E4FF] to-[#B5A7F7] p-1.5">{[35,65,48,85,58].map((h,i)=><span key={i} className="flex-1 rounded-t-sm bg-[#7666D8]" style={{height:`${h}%`}}/>)}</div></div>
+                    </div>
+                    <div className={`mt-2 rounded-lg p-2 ${isDark ? "bg-white/[0.07]" : "bg-white"}`}>
+                      <div className="mb-2 flex items-center justify-between"><span className={`h-1.5 w-16 rounded ${isDark ? "bg-white/35" : "bg-slate-300"}`}/><span className="h-1.5 w-8 rounded bg-emerald-400/70"/></div>
+                      <div className="flex h-10 items-end gap-1 border-b border-l border-slate-300/40 px-1">{[32,55,42,75,62,92,70,100,78,88].map((h,i)=><span key={i} className="flex-1 rounded-t-[2px] bg-[#1687D9]" style={{height:`${h}%`,opacity:.45+i*.05}}/>)}</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2"><span className={`truncate text-[9px] font-semibold ${isDark ? "text-slate-300" : "text-slate-600"}`}>DESIGN SYSTEM / PRODUCT UI</span><span className="rounded-full bg-[#007BFF]/10 px-2.5 py-1 text-[9px] font-bold text-[#1687D9]">01 — 04</span></div>
               </div>
 
-              <div className={`absolute left-0 top-[10%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F1E9FF] text-[#8B5CF6]"><Figma size={16}/></span> Figma
+              <div className={`absolute bottom-[9%] left-[0%] z-20 flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold shadow-xl backdrop-blur-xl sm:left-[-1%] sm:px-4 sm:py-3 ${isDark ? "border-white/15 bg-[#182438]/90 text-white" : "border-white/90 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-100 text-amber-600"><PenTool size={16}/></span> UI Design
               </div>
-              <div className={`absolute right-0 top-[23%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sky-700"><Search size={15}/></span> User Research
-              </div>
-              <div className={`absolute left-[1%] bottom-[22%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-600"><PenTool size={15}/></span> UI Design
-              </div>
-              <div className={`absolute right-[1%] bottom-[17%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700"><Layers size={15}/></span> Design Systems
-              </div>
-              <div className={`absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-full border px-4 py-2 text-[10px] font-bold tracking-[0.16em] shadow-lg ${isDark ? "border-white/15 bg-slate-900/80 text-slate-200" : "border-white/80 bg-white/90 text-slate-500"}`}>
-                RESEARCH · DESIGN · PROTOTYPE
+              <div className={`absolute bottom-[5%] right-[0%] z-20 flex items-center gap-2 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold shadow-xl backdrop-blur-xl sm:right-[-1%] sm:px-4 sm:py-3 ${isDark ? "border-white/15 bg-[#182438]/90 text-white" : "border-white/90 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"><Layers size={16}/></span> Design Systems
               </div>
               {heroPicks[0] && (
-                <Link href={`/works/${heroPicks[0].id}`} className="absolute right-[4%] top-[1%] z-20 inline-flex max-w-[180px] items-center gap-1.5 rounded-full bg-[#1687D9] px-3 py-2 text-[10px] font-semibold text-white shadow-lg shadow-sky-500/25 transition-transform hover:-translate-y-1">
+                <Link href={`/works/${heroPicks[0].id}`} className="absolute bottom-[0%] left-1/2 z-30 inline-flex max-w-[190px] -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#007BFF] px-3.5 py-2.5 text-[10px] font-semibold text-white shadow-lg shadow-blue-500/30 transition-transform hover:-translate-y-1">
                   <span className="truncate">{heroPicks[0].title}</span><ArrowUpRight size={12} className="shrink-0"/>
                 </Link>
               )}
             </div>
           </div>
-        </div>
-        <div className="relative mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:text-[11px]">
-          <span>Independent designer · Tehran</span>
-          <a href="#work" className="inline-flex items-center gap-2 transition-opacity hover:opacity-75">Scroll to explore <span>↓</span></a>
+          <div className={`relative flex flex-wrap items-center justify-between gap-3 border-t px-6 py-4 text-[10px] font-semibold tracking-[0.12em] sm:px-10 lg:px-14 ${isDark ? "border-white/10 text-slate-400" : "border-slate-200 text-slate-500"}`}>
+            <span>{locale === "fa" ? "طراحی تجربه‌های دیجیتال معنادار" : "DESIGNING MEANINGFUL DIGITAL EXPERIENCES"}</span>
+            <a href="#work" className="inline-flex items-center gap-2 transition-opacity hover:opacity-70">{locale === "fa" ? "برای دیدن نمونه‌کارها اسکرول کنید" : "SCROLL TO EXPLORE"} <span className="text-[#1687D9]">↓</span></a>
+          </div>
         </div>
       </section>
 
