@@ -97,86 +97,84 @@ export default function Home() {
       />
 
 
-      {/* HERO — minimal editorial introduction */}
-      <section className="max-w-6xl mx-auto px-6 pt-12 md:pt-20 pb-14 md:pb-20 relative">
-        <div className="grid lg:grid-cols-[0.88fr_1.12fr] gap-12 lg:gap-16 items-center">
-          <div className="relative z-10">
-            <div className="flex items-center gap-3 mb-8">
-              <span className="h-px w-8 bg-primary" />
-              <span className="text-[11px] md:text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground">{t.eyebrow}</span>
+      {/* HERO — glassmorphism portfolio introduction */}
+      <section className="relative isolate -mt-1 overflow-hidden bg-[linear-gradient(135deg,#62B8F7_0%,#48A8F0_48%,#82CCFA_100%)] px-4 py-8 sm:px-6 md:py-12">
+        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-white/25 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#087BDA]/25 blur-3xl" />
+        <div className={`relative mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border p-6 shadow-[0_30px_90px_rgba(12,75,130,0.22)] backdrop-blur-2xl sm:p-9 lg:rounded-[2rem] lg:p-12 ${isDark ? "border-white/15 bg-[#101827]/90 text-white" : "border-white/70 bg-white/[0.94] text-[#111827]"}`}>
+          <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[#66B8F4]/15 blur-3xl" />
+          <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+            <div className="relative z-10">
+              <div className="mb-7 flex flex-wrap items-center gap-3">
+                <span className={`h-px w-8 ${isDark ? "bg-sky-400" : "bg-[#1687D9]"}`} />
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-sky-600">{t.eyebrow}</span>
+                <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${isDark ? "border-emerald-300/20 bg-emerald-300/10 text-emerald-300" : "border-emerald-200 bg-emerald-50 text-emerald-700"}`}>
+                  <span className="me-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />{t.badgeAvailable}
+                </span>
+              </div>
+
+              <p className={`mb-3 text-sm font-medium ${isDark ? "text-slate-300" : "text-slate-500"}`}>{t.hiPrefix}</p>
+              <h1 className="mb-6 text-[clamp(2.6rem,6vw,5rem)] font-extrabold leading-[1.12] tracking-[-0.055em]">
+                <span className="block">{t.name}</span>
+                <span className="mt-2 block text-[#1687D9]">UI<span className={isDark ? "text-white/30" : "text-slate-300"}>/</span>UX <span className={`align-middle text-[11px] font-semibold tracking-[0.2em] ${isDark ? "text-slate-400" : "text-slate-500"}`}>DESIGNER</span></span>
+              </h1>
+              <p className={`mb-8 max-w-xl text-[15px] leading-[2] sm:text-base ${isDark ? "text-slate-300" : "text-slate-500"}`}>{t.tagline}</p>
+
+              <div className="mb-8 flex flex-wrap items-center gap-3">
+                <MagneticButton href="/contact" style={{ background: "#1687D9" }} className="glow inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
+                  {t.ctaContact} <ArrowUpRight size={16} />
+                </MagneticButton>
+                <MagneticButton href="#work" className={`inline-flex items-center gap-2 rounded-xl border px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 ${isDark ? "border-white/15 text-white hover:bg-white/5" : "border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-sky-50"}`}>
+                  {t.ctaWork} <ArrowUpRight size={15} className="text-[#1687D9]" />
+                </MagneticButton>
+              </div>
+
+              <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 border-t pt-5 text-xs font-medium ${isDark ? "border-white/10 text-slate-300" : "border-slate-200 text-slate-500"}`}>
+                <span className="inline-flex items-center gap-2"><Figma size={15} className="text-[#1687D9]" />{t.badgeTool}</span>
+                <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{isDark ? "Available for collaboration" : "Independent designer · Tehran"}</span>
+              </div>
             </div>
 
-            <p className="text-sm md:text-base font-medium text-muted-foreground mb-3">{t.hiPrefix}</p>
-            <h1 className="text-[clamp(2.8rem,6vw,5.4rem)] font-extrabold tracking-[-0.055em] leading-[1.08] mb-6">
-              <span className="block">{t.name}</span>
-              <span className="mt-1 block text-primary" aria-hidden="true">UI<span className="text-foreground/25">/</span>UX<span className="ms-3 align-middle text-[11px] md:text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">Designer</span></span>
-            </h1>
-            <p className="text-[15px] md:text-base leading-[2] text-muted-foreground max-w-xl mb-8">{t.tagline}</p>
+            <div className="relative mx-auto flex min-h-[330px] w-full max-w-[490px] items-center justify-center sm:min-h-[390px]" dir="ltr">
+              <div className={`absolute left-[8%] top-[12%] h-56 w-56 rounded-full blur-3xl ${isDark ? "bg-sky-500/20" : "bg-sky-300/50"}`} />
+              <div className={`absolute right-[8%] bottom-[8%] h-48 w-48 rounded-full blur-3xl ${isDark ? "bg-indigo-500/20" : "bg-indigo-200/60"}`} />
 
-            <div className="flex flex-wrap items-center gap-3 mb-9">
-              <MagneticButton
-                href="/contact"
-                style={{ background: "#007BFF" }}
-                className="glow text-white px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 transition-shadow hover:shadow-lg hover:shadow-blue-500/20"
-              >
-                {t.ctaContact} <ArrowUpRight size={16} />
-              </MagneticButton>
-              <MagneticButton href="#work" className="px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 text-foreground border border-border hover:border-primary/50 transition-colors">
-                {t.ctaWork} <ArrowUpRight size={15} className="text-primary" />
-              </MagneticButton>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-5 border-t border-border">
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />{t.badgeAvailable}
-              </span>
-              <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <Figma size={14} className="text-primary" />{t.badgeTool}
-              </span>
-            </div>
-          </div>
-
-          <div className="relative lg:ps-3">
-            <div className="absolute -inset-3 md:-inset-5 rounded-[1.75rem] border border-border/70 -z-10" />
-            <div className="mb-3 flex items-center justify-between gap-3 px-1 text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-              <span>Selected work</span>
-              <span>2025 — 2026</span>
-            </div>
-            {heroPicks.length > 0 ? (
-              <HeroShowcase projects={heroPicks} />
-            ) : (
-              <TiltCard>
-                <div className="rounded-2xl shadow-xl overflow-hidden bg-card border border-border">
-                  <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
-                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#FF5F57" }} />
-                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#FEBC2E" }} />
-                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#28C840" }} />
-                    <span className="text-xs ms-2 text-muted-foreground">{t.canvasTitle}</span>
-                  </div>
-                  <div className="flex min-h-64">
-                    <div className="w-1/3 p-3 space-y-2 border-e border-border">
-                      {t.layers.map((layer, i) => (
-                        <div key={i} className="rounded-md px-2 py-2 text-[10px] bg-muted">{layer}</div>
-                      ))}
-                    </div>
-                    <div className="w-2/3 p-4 space-y-3 relative">
-                      <div className="h-10 rounded-lg bg-primary" />
-                      <div className="h-16 rounded-lg bg-muted" />
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="h-14 rounded-lg bg-muted" />
-                        <div className="h-14 rounded-lg bg-muted" />
-                      </div>
-                      <MousePointer2 size={18} color="#007BFF" fill="#007BFF" style={{ position: "absolute", bottom: 10, insetInlineEnd: 10, animation: "pulse-cursor 2.2s ease-in-out infinite" }} />
-                    </div>
-                  </div>
+              <div className={`relative z-10 w-[ min(72%, 290px)] rounded-[2rem] border p-6 text-center shadow-[0_25px_70px_rgba(35,94,145,0.18)] backdrop-blur-xl ${isDark ? "border-white/15 bg-white/[0.08]" : "border-white/80 bg-white/75"}`}>
+                <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-white/80 bg-[radial-gradient(circle_at_35%_25%,#BFE7FF_0%,#6CB8F0_42%,#2679C8_100%)] shadow-lg shadow-sky-900/10">
+                  <span className="text-4xl font-black tracking-[-0.08em] text-white">FG</span>
                 </div>
-              </TiltCard>
-            )}
+                <div className={`text-lg font-extrabold ${isDark ? "text-white" : "text-slate-900"}`}>Fateme Ghafari</div>
+                <div className="mt-1 text-xs font-medium tracking-[0.16em] text-sky-600">UI / UX DESIGNER</div>
+                <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-sky-400 to-transparent" />
+                <div className={`mt-4 text-xs ${isDark ? "text-slate-300" : "text-slate-500"}`}>Designing useful digital experiences</div>
+              </div>
+
+              <div className={`absolute left-0 top-[10%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F1E9FF] text-[#8B5CF6]"><Figma size={16}/></span> Figma
+              </div>
+              <div className={`absolute right-0 top-[23%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sky-700"><Search size={15}/></span> User Research
+              </div>
+              <div className={`absolute left-[1%] bottom-[22%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-600"><PenTool size={15}/></span> UI Design
+              </div>
+              <div className={`absolute right-[1%] bottom-[17%] flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl backdrop-blur-xl ${isDark ? "border-white/15 bg-slate-900/80 text-white" : "border-white/80 bg-white/90 text-slate-700"}`}>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700"><Layers size={15}/></span> Design Systems
+              </div>
+              <div className={`absolute bottom-[2%] left-1/2 -translate-x-1/2 rounded-full border px-4 py-2 text-[10px] font-bold tracking-[0.16em] shadow-lg ${isDark ? "border-white/15 bg-slate-900/80 text-slate-200" : "border-white/80 bg-white/90 text-slate-500"}`}>
+                RESEARCH · DESIGN · PROTOTYPE
+              </div>
+              {heroPicks[0] && (
+                <Link href={`/works/${heroPicks[0].id}`} className="absolute right-[4%] top-[1%] z-20 inline-flex max-w-[180px] items-center gap-1.5 rounded-full bg-[#1687D9] px-3 py-2 text-[10px] font-semibold text-white shadow-lg shadow-sky-500/25 transition-transform hover:-translate-y-1">
+                  <span className="truncate">{heroPicks[0].title}</span><ArrowUpRight size={12} className="shrink-0"/>
+                </Link>
+              )}
+            </div>
           </div>
         </div>
-        <div className="flex justify-between items-center mt-12 pt-5 border-t border-border text-[10px] md:text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+        <div className="relative mx-auto mt-5 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 sm:text-[11px]">
           <span>Independent designer · Tehran</span>
-          <a href="#work" className="inline-flex items-center gap-2 hover:text-primary transition-colors">Scroll to explore <span className="text-primary">↓</span></a>
+          <a href="#work" className="inline-flex items-center gap-2 transition-opacity hover:opacity-75">Scroll to explore <span>↓</span></a>
         </div>
       </section>
 
