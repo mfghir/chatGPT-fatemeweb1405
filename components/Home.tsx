@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, MousePointer2, Figma, Search, PenTool, Layers, GitBranch, Dribbble } from "lucide-react";
+import { ArrowUpRight, Figma, Search, PenTool, Layers, GitBranch, Dribbble } from "lucide-react";
 import { useSite } from "./SiteContext";
 import { useProjects } from "./useProjects";
 import WorkCard from "./WorkCard";
@@ -10,7 +10,6 @@ import Reveal from "./Reveal";
 import { DRIBBBLE_URL, bucketOf } from "./copy";
 import { Button } from "@/components/ui/button";
 import { SectionLabel } from "./Decor";
-import HeroShowcase from "./HeroShowcase";
 import ContactForm from "./ContactForm";
 import { Faq } from "./Faq";
 
@@ -43,29 +42,6 @@ function MagneticButton({
     >
       {children}
     </a>
-  );
-}
-
-// 3D tilt card that follows the pointer — replaces the plain float animation on the hero mockup.
-function TiltCard({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [rot, setRot] = useState({ x: 0, y: 0 });
-  return (
-    <div
-      ref={ref}
-      onMouseMove={(e) => {
-        const r = ref.current!.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        setRot({ x: py * -10, y: px * 12 });
-      }}
-      onMouseLeave={() => setRot({ x: 0, y: 0 })}
-      style={{ perspective: 1000 }}
-    >
-      <div style={{ transform: `rotateX(${rot.x}deg) rotateY(${rot.y}deg)`, transition: "transform .25s ease-out", transformStyle: "preserve-3d" }}>
-        {children}
-      </div>
-    </div>
   );
 }
 
@@ -139,7 +115,7 @@ export default function Home() {
               <div className={`absolute left-[8%] top-[12%] h-56 w-56 rounded-full blur-3xl ${isDark ? "bg-sky-500/20" : "bg-sky-300/50"}`} />
               <div className={`absolute right-[8%] bottom-[8%] h-48 w-48 rounded-full blur-3xl ${isDark ? "bg-indigo-500/20" : "bg-indigo-200/60"}`} />
 
-              <div className={`relative z-10 w-[ min(72%, 290px)] rounded-[2rem] border p-6 text-center shadow-[0_25px_70px_rgba(35,94,145,0.18)] backdrop-blur-xl ${isDark ? "border-white/15 bg-white/[0.08]" : "border-white/80 bg-white/75"}`}>
+              <div className={`relative z-10 w-[min(72%,290px)] rounded-[2rem] border p-6 text-center shadow-[0_25px_70px_rgba(35,94,145,0.18)] backdrop-blur-xl ${isDark ? "border-white/15 bg-white/[0.08]" : "border-white/80 bg-white/75"}`}>
                 <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full border-[6px] border-white/80 bg-[radial-gradient(circle_at_35%_25%,#BFE7FF_0%,#6CB8F0_42%,#2679C8_100%)] shadow-lg shadow-sky-900/10">
                   <span className="text-4xl font-black tracking-[-0.08em] text-white">FG</span>
                 </div>
