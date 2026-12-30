@@ -61,9 +61,9 @@ npm run dev
 - ارسال با SDK رسمی `@emailjs/browser` انجام می‌شه. کلیدها دقیقاً با همون اسم‌هایی که خودت استفاده می‌کردی از `.env.local` خونده می‌شن:
 
 ```
-NEXT_PUBLIC_APP_SERV=service_mvy485h
-NEXT_PUBLIC_APP_TEMP=template_3unplb2
-NEXT_PUBLIC_APP_KEY=ikAgJ0NQP9m1rJohf
+NEXT_PUBLIC_APP_SERV=
+NEXT_PUBLIC_APP_TEMP=
+NEXT_PUBLIC_APP_KEY=
 ```
 
 اگه بازم پیام ارسال نشد، بخش «ایمیل — تشخیص دقیق‌تر مشکل» پایین‌تر رو ببین.
