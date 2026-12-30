@@ -11,3 +11,6 @@ scripts/migrate-report.json
 
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
