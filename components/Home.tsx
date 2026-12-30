@@ -104,7 +104,7 @@ export default function Home() {
               {t.seeAll}<ArrowUpRight size={16}/>
             </Link>
           </div>
-          {projects === undefined && (
+          {projects === null && (
             <div className="grid gap-8 md:grid-cols-2">
               {[0,1,2].map((i)=><div key={i} className="skeleton aspect-[5/4]"/>)}
             </div>
