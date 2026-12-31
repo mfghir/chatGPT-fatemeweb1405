@@ -18,8 +18,8 @@ export default function WorkCard({ project, index }: { project: Project; index: 
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <Link href={`/works/${project.id}`} className="group block min-w-0" aria-label={`${project.title} — ${bucketLabel}`}>
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted" style={{ background: !showImage ? `linear-gradient(135deg, ${tint}28, var(--muted))` : undefined }}>
+    <Link href={`/works/${project.id}`} className="work-card group block min-w-0 rounded-3xl border border-border/70 bg-card/70 p-2.5" aria-label={`${project.title} — ${bucketLabel}`}>
+      <div className="relative work-card-media relative aspect-[16/10] overflow-hidden bg-muted" style={{ background: !showImage ? `linear-gradient(135deg, ${tint}28, var(--muted))` : undefined }}>
         {showImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={project.image as string} alt={project.title} referrerPolicy="no-referrer" loading="lazy" onError={() => setImgFailed(true)} className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
@@ -28,11 +28,11 @@ export default function WorkCard({ project, index }: { project: Project; index: 
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-100" />
         <span className="absolute bottom-3 start-3 font-mono text-[11px] tracking-[.18em] text-white">/{number}</span>
-        <span className="absolute bottom-3 end-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/50 bg-black/20 text-white backdrop-blur-sm transition-all group-hover:border-primary group-hover:bg-primary">
+        <span className="absolute bottom-3 end-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/50 bg-black/25 text-white backdrop-blur-sm transition-all duration-300 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary">
           <ArrowUpRight size={17} />
         </span>
       </div>
-      <div className="border-b border-border pb-4 pt-3">
+      <div className="work-card-meta pb-3 pt-3">
         <div className="mb-2 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.16em] text-primary">
           <span>{bucketLabel}</span><span className="h-px flex-1 bg-border" />
         </div>
