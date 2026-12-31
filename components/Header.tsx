@@ -99,13 +99,13 @@ export default function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 border-b border-border/70 backdrop-blur-xl transition-all"
+      className="sticky top-0 z-50 border-b border-border/50 backdrop-blur-xl transition-all"
       style={{
         background: scrolled ? "color-mix(in srgb, var(--background) 88%, transparent)" : "color-mix(in srgb, var(--background) 72%, transparent)",
         boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,.04)" : "none",
       }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-6 py-3.5 md:py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-6 py-3 md:py-3.5">
         {/* Approved geometric FG brand mark + name */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label={t.name}>
           <Logo />
@@ -121,7 +121,7 @@ export default function Header() {
             const active = pathname === item.href || (item.href === "/" && pathname === "/");
             return (
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
-                className="relative py-2 text-[11px] font-semibold tracking-wide transition-colors hover:text-foreground" style={{ color: active ? "var(--primary)" : "var(--muted-foreground)" }}>
+                className="relative rounded-full px-2.5 py-2 text-[11px] font-semibold tracking-wide transition-colors hover:bg-muted hover:text-foreground" style={{ color: active ? "var(--primary)" : "var(--muted-foreground)" }}>
                 {item.label}
                 <span
                   className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-primary transition-all duration-300"
@@ -153,7 +153,7 @@ export default function Header() {
         <div className="overflow-hidden">
           <div className="px-6 pb-6 pt-3 flex flex-col gap-1">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="rounded-2xl px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-muted">
                 {item.label}
               </Link>
             ))}
