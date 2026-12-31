@@ -30,23 +30,23 @@ export default function Home() {
   return (
     <main className="editorial-home">
       {/* HERO */}
-      <section className="relative overflow-hidden px-6 pb-20 pt-12 sm:pb-28 sm:pt-20 lg:pt-24">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-primary/[0.09] blur-[110px]" />
-        <div className="relative mx-auto grid max-w-6xl items-end gap-12 lg:grid-cols-[1.2fr_.8fr] lg:gap-16">
+      <section className="relative overflow-hidden px-6 pb-14 pt-9 sm:pb-16 sm:pt-14 lg:pt-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-0 h-[26rem] w-[26rem] rounded-full bg-primary/[0.09] blur-[110px]" />
+        <div className="relative mx-auto grid max-w-5xl items-center gap-9 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
           <div className="min-w-0">
-            <div className="mb-8 flex flex-wrap items-center gap-3 text-[11px] font-semibold uppercase tracking-[.22em] text-muted-foreground">
+            <div className="mb-6 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[.22em] text-muted-foreground">
               <span className="h-px w-10 bg-primary" />
               <span>{t.eyebrow}</span>
               <span className="text-primary">/</span>
               <span className="normal-case tracking-normal">{t.badgeAvailable}</span>
             </div>
             <p className="mb-3 text-sm font-medium text-muted-foreground">{t.hiPrefix}</p>
-            <h1 className="max-w-5xl text-[clamp(3.4rem,9.4vw,8.8rem)] font-extrabold leading-[.98] tracking-[-.075em]">
+            <h1 className="max-w-5xl text-[clamp(3rem,6.2vw,5.8rem)] font-extrabold leading-[.98] tracking-[-.075em]">
               <span className="block">{t.name}</span>
               <span className="mt-3 block text-primary">UI<span className="text-muted-foreground/40">/</span>UX<span className="ms-3 align-middle text-[clamp(.7rem,1.4vw,1rem)] font-semibold tracking-[.2em] text-muted-foreground">DESIGNER</span></span>
             </h1>
-            <div className="mt-10 grid gap-7 border-t border-border pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
-              <p className="max-w-xl text-base leading-[2] text-muted-foreground sm:text-lg">{t.tagline}</p>
+            <div className="mt-7 grid gap-5 border-t border-border pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
+              <p className="max-w-xl text-sm leading-[1.9] text-muted-foreground sm:text-base">{t.tagline}</p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/contact" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-1">
                   {t.ctaContact}<ArrowUpRight size={16} />
@@ -62,11 +62,11 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[440px] lg:mb-2">
+          <div className="relative mx-auto w-full max-w-[350px] lg:mb-2">
             <div className="mb-3 flex items-center justify-between font-mono text-[10px] tracking-[.16em] text-muted-foreground">
               <span>SELECTED FRAME / 001</span><span>FG—UIUX</span>
             </div>
-            <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+            <div className="relative aspect-[4/3] overflow-hidden bg-muted">
               {featured[0]?.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={featured[0].image} alt={featured[0].title} referrerPolicy="no-referrer" className="h-full w-full object-cover" />
@@ -76,9 +76,9 @@ export default function Home() {
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-7">
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
                 <span className="mb-2 block font-mono text-[10px] tracking-[.2em] text-white/65">FEATURED PROJECT</span>
-                <h2 className="text-2xl font-bold">{featured[0]?.title || "UI / UX DESIGN"}</h2>
+                <h2 className="text-lg font-bold sm:text-xl">{featured[0]?.title || "UI / UX DESIGN"}</h2>
                 {featured[0] && <Link href={`/works/${featured[0].id}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold">{isFa ? "مشاهده پروژه" : "Explore project"}<ArrowUpRight size={16}/></Link>}
               </div>
             </div>
@@ -87,18 +87,18 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="mx-auto mt-16 flex max-w-6xl items-center gap-4 border-y border-border py-4 text-[10px] font-semibold uppercase tracking-[.18em] text-muted-foreground sm:mt-24">
+        <div className="mx-auto mt-10 flex max-w-5xl items-center gap-4 border-y border-border py-4 text-[10px] font-semibold uppercase tracking-[.18em] text-muted-foreground sm:mt-14">
           <span className="text-primary">SCROLL TO EXPLORE</span><span className="h-px flex-1 bg-border" /><span>PORTFOLIO — 2026</span>
         </div>
       </section>
 
       {/* SELECTED WORK — moved directly after hero */}
       <Reveal>
-        <section id="work" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 sm:py-24">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <section id="work" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12 sm:py-16">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-2xl">
               <SectionLabel index="01">{t.workEyebrow}</SectionLabel>
-              <h2 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{t.workTitle}</h2>
+              <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{t.workTitle}</h2>
             </div>
             <Link href="/works" className="inline-flex items-center gap-2 border-b border-primary pb-2 text-sm font-semibold text-primary">
               {t.seeAll}<ArrowUpRight size={16}/>
@@ -110,7 +110,7 @@ export default function Home() {
             </div>
           )}
           {Array.isArray(projects) && featured.length > 0 && (
-            <div className="grid gap-x-8 gap-y-12 md:grid-cols-12">
+            <div className="grid gap-x-7 gap-y-9 md:grid-cols-12">
               {featured.map((project, index) => (
                 <div key={project.id} className={index === 0 ? "md:col-span-7" : "md:col-span-5"}>
                   <WorkCard project={project} index={index} />
@@ -129,16 +129,16 @@ export default function Home() {
 
       {/* ABOUT + EXPERTISE */}
       <Reveal>
-        <section className="border-y border-border bg-muted/30 px-6 py-16 sm:py-24">
+        <section className="border-y border-border bg-muted/20 px-6 py-12 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <SectionLabel index="02">{t.aboutEyebrow}</SectionLabel>
-            <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
-              <h2 className="text-3xl font-extrabold leading-[1.25] tracking-tight sm:text-5xl">{t.aboutTitle}</h2>
+            <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+              <h2 className="text-2xl font-extrabold leading-[1.35] tracking-tight sm:text-4xl">{t.aboutTitle}</h2>
               <div>
-                <p className="max-w-2xl text-base leading-[2] text-muted-foreground sm:text-lg">{t.aboutBody}</p>
-                <div className="mt-10 grid gap-x-8 sm:grid-cols-2">
+                <p className="max-w-2xl text-sm leading-[1.9] text-muted-foreground sm:text-base">{t.aboutBody}</p>
+                <div className="mt-7 grid gap-x-8 sm:grid-cols-2">
                   {t.expertise.map((item, index) => (
-                    <div key={item.t} className="border-t border-border py-5">
+                    <div key={item.t} className="border-t border-border py-4">
                       <div className="mb-3 font-mono text-xs text-primary">0{index + 1}</div>
                       <h3 className="mb-2 text-base font-bold">{item.t}</h3>
                       <p className="text-sm leading-7 text-muted-foreground">{item.d}</p>
@@ -153,19 +153,19 @@ export default function Home() {
 
       {/* SERVICES */}
       <Reveal>
-        <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+        <section className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
             <div>
               <SectionLabel index="03">{t.servicesEyebrow}</SectionLabel>
-              <h2 className="text-3xl font-extrabold leading-tight sm:text-5xl">{t.servicesTitle}</h2>
+              <h2 className="text-2xl font-extrabold leading-tight sm:text-4xl">{t.servicesTitle}</h2>
               <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">{t.servicesTeaser}</p>
               <Link href="/services" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">{t.seeServices}<ArrowUpRight size={16}/></Link>
             </div>
             <div className="border-t border-border">
               {t.services.map((service, index) => (
-                <Link key={service.title} href="/services" className="group grid gap-3 border-b border-border py-6 sm:grid-cols-[56px_1fr_auto] sm:items-start">
+                <Link key={service.title} href="/services" className="group grid gap-3 border-b border-border py-4 sm:grid-cols-[44px_1fr_auto] sm:items-start">
                   <span className="font-mono text-sm text-primary">0{index + 1}</span>
-                  <span><span className="block text-lg font-bold transition-colors group-hover:text-primary">{service.title}</span><span className="mt-2 block max-w-xl text-sm leading-7 text-muted-foreground">{service.desc}</span></span>
+                  <span><span className="block text-base font-bold transition-colors group-hover:text-primary">{service.title}</span><span className="mt-2 block max-w-xl text-sm leading-7 text-muted-foreground">{service.desc}</span></span>
                   <ArrowUpRight size={18} className="text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary"/>
                 </Link>
               ))}
@@ -176,14 +176,14 @@ export default function Home() {
 
       {/* PROCESS */}
       <Reveal>
-        <section className="border-y border-border bg-muted/30 px-6 py-16 sm:py-24">
+        <section className="border-y border-border bg-muted/20 px-6 py-12 sm:py-16">
           <div className="mx-auto max-w-6xl">
             <SectionLabel index="04">{t.processEyebrow}</SectionLabel>
-            <h2 className="mb-12 max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">{t.processTitle}</h2>
+            <h2 className="mb-12 max-w-3xl text-2xl font-extrabold leading-tight sm:text-4xl">{t.processTitle}</h2>
             <div className="grid gap-0 md:grid-cols-5">
               {t.process.map((step, index) => (
                 <div key={step.t} className="relative border-s border-t border-border py-5 ps-5 md:border-s-0 md:border-t-2 md:pe-5">
-                  <span className="mb-7 block font-mono text-sm text-primary">0{index + 1}</span>
+                  <span className="mb-4 block font-mono text-sm text-primary">0{index + 1}</span>
                   <h3 className="mb-2 text-sm font-bold">{step.t}</h3>
                   <p className="text-xs leading-6 text-muted-foreground">{step.d}</p>
                 </div>
@@ -195,24 +195,24 @@ export default function Home() {
 
       {/* FAQ */}
       <Reveal>
-        <section className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
+        <section className="mx-auto max-w-4xl px-6 py-12 sm:py-16">
           <SectionLabel index="05">{t.faqEyebrow}</SectionLabel>
-          <h2 className="mb-10 text-3xl font-extrabold sm:text-5xl">{t.faqTitle}</h2>
+          <h2 className="mb-7 text-2xl font-extrabold sm:text-4xl">{t.faqTitle}</h2>
           <Faq items={t.faq} />
         </section>
       </Reveal>
 
       {/* CONTACT */}
       <Reveal>
-        <section id="contact" className="border-t border-border bg-muted/30 px-6 py-16 sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+        <section id="contact" className="border-t border-border bg-muted/20 px-6 py-12 sm:py-16">
+          <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
             <div>
               <SectionLabel index="06">{t.linksEyebrow}</SectionLabel>
-              <h2 className="text-4xl font-extrabold leading-tight sm:text-6xl">{t.linksTitle}</h2>
+              <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">{t.linksTitle}</h2>
               <p className="mt-5 max-w-md text-sm leading-7 text-muted-foreground">{t.linksSub}</p>
               <Link href="/contact" className="mt-8 inline-flex items-center gap-2 border-b border-primary pb-2 text-sm font-semibold text-primary">{t.nav.contact}<ArrowUpRight size={16}/></Link>
             </div>
-            <div className="border border-border bg-background p-5 sm:p-8"><ContactForm /></div>
+            <div className="border border-border bg-background p-4 sm:p-6"><ContactForm /></div>
           </div>
         </section>
       </Reveal>
